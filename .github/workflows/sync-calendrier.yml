@@ -1,0 +1,38 @@
+name: Synchroniser le calendrier
+
+on:
+  schedule:
+    - cron: '17 * * * *'   # toutes les heures, à la minute 17
+  workflow_dispatch:        # permet aussi de le lancer à la main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-calendrier
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Générer disponibilites.json
+        env:
+          ICAL_URLS: ${{ secrets.ICAL_URLS }}
+        run: python3 sync_calendrier.py disponibilites.json
+
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          date -u +%F > derniere-synchro.txt
+          git add disponibilites.json derniere-synchro.txt
+          if git diff --cached --quiet; then
+            echo "Aucun changement"
+          else
+            git commit -m "Mise à jour du calendrier"
+            git push
+          fi
