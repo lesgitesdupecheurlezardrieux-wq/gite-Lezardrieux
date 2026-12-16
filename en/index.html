@@ -1785,24 +1785,39 @@ main a:hover { color: var(--primary, #1e3a8a); }
     "latitude": 48.786,
     "longitude": -3.102
   },
-  "containsPlace": {
-    "@type": "Accommodation",
-    "numberOfRooms": 1,
-    "numberOfBedrooms": 1,
-    "numberOfBathroomsTotal": 1,
-    "bed": "1 double bed; 1 single sofa bed available on request",
-    "amenityFeature": [
-      { "@type": "LocationFeatureSpecification", "name": "Enclosed garden" },
-      { "@type": "LocationFeatureSpecification", "name": "Terrace" },
-      { "@type": "LocationFeatureSpecification", "name": "Fireplace / wood-burning insert" },
-      { "@type": "LocationFeatureSpecification", "name": "Parking" }
-    ],
-    "occupancy": {
-      "@type": "QuantitativeValue",
-      "value": 2,
-      "maxValue": 2
-    }
+ "containsPlace": {
+  "@type": "Accommodation",
+  "numberOfRooms": 1,
+  "numberOfBedrooms": 1,
+  "numberOfBathroomsTotal": 1,
+  "bed": {
+    "@type": "BedDetails",
+    "numberOfBeds": 1,
+    "typeOfBed": "Double"
   },
+  "amenityFeature": [
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Enclosed garden",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Terrace",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Fireplace / wood-burning stove",
+      "value": true
+    }
+  ],
+  "occupancy": {
+    "@type": "QuantitativeValue",
+    "value": 2,
+    "maxValue": 2
+  }
+},
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "4.28",
