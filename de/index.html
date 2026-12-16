@@ -1782,24 +1782,41 @@ main a:hover { color: var(--primary, #1e3a8a); }
     "latitude": 48.786,
     "longitude": -3.102
   },
-  "containsPlace": {
-    "@type": "Accommodation",
-    "numberOfRooms": 1,
-    "numberOfBedrooms": 1,
-    "numberOfBathroomsTotal": 1,
-    "bed": "1 Doppelbett; 1 Einzel-Schlafsofa auf Anfrage",
-    "amenityFeature": [
-      { "@type": "LocationFeatureSpecification", "name": "Umzäunter Garten" },
-      { "@type": "LocationFeatureSpecification", "name": "Terrasse" },
-      { "@type": "LocationFeatureSpecification", "name": "Kamin / Kamineinsatz" },
-      { "@type": "LocationFeatureSpecification", "name": "Parkplatz" }
-    ],
-    "occupancy": {
-      "@type": "QuantitativeValue",
-      "value": 2,
-      "maxValue": 2
-    }
+ 
+"containsPlace": {
+  "@type": "Accommodation",
+  "numberOfRooms": 1,
+  "numberOfBedrooms": 1,
+  "numberOfBathroomsTotal": 1,
+  "bed": {
+    "@type": "BedDetails",
+    "numberOfBeds": 1,
+    "typeOfBed": "Double"
   },
+  "amenityFeature": [
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Abgeschlossener Garten",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Terrasse",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Kamin / Holzofen",
+      "value": true
+    }
+  ],
+  "occupancy": {
+    "@type": "QuantitativeValue",
+    "value": 2,
+    "maxValue": 2
+  }
+},
+
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "4.28",
