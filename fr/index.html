@@ -1892,24 +1892,41 @@ slides[activeIndex].classList.remove('active');
     "latitude": 48.786,
     "longitude": -3.102
   },
-  "containsPlace": {
-    "@type": "Accommodation",
-    "numberOfRooms": 1,
-    "numberOfBedrooms": 1,
-    "numberOfBathroomsTotal": 1,
-    "bed": "1 lit double ; 1 canapé-lit simple sur demande",
-    "amenityFeature": [
-      { "@type": "LocationFeatureSpecification", "name": "Jardin clos" },
-      { "@type": "LocationFeatureSpecification", "name": "Terrasse" },
-      { "@type": "LocationFeatureSpecification", "name": "Cheminée / poêle à bois" },
-      { "@type": "LocationFeatureSpecification", "name": "Parking" }
-    ],
-    "occupancy": {
-      "@type": "QuantitativeValue",
-      "value": 2,
-      "maxValue": 2
-    }
+ 
+"containsPlace": {
+  "@type": "Accommodation",
+  "numberOfRooms": 1,
+  "numberOfBedrooms": 1,
+  "numberOfBathroomsTotal": 1,
+  "bed": {
+    "@type": "BedDetails",
+    "numberOfBeds": 1,
+    "typeOfBed": "Double"
   },
+  "amenityFeature": [
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Jardin clos",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Terrasse",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Cheminée / poêle à bois",
+      "value": true
+    }
+  ],
+  "occupancy": {
+    "@type": "QuantitativeValue",
+    "value": 2,
+    "maxValue": 2
+  }
+},
+
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "4.28",
